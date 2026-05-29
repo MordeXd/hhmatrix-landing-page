@@ -68,15 +68,13 @@ function doPost(e) {
       budget,
       details
     ]);
-    
-    // 5. Build and return standard success CORS-friendly JSON
+    // 5. Build and return standard success JSON
     return ContentService.createTextOutput(JSON.stringify({
       status: "success",
       message: "Lead recorded in Google Sheets successfully",
       timestamp: timestamp.toISOString()
     }))
-    .setMimeType(ContentService.MimeType.JSON)
-    .setHeader("Access-Control-Allow-Origin", "*"); // Allow Next.js server/client fetches
+    .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
     console.error("Apps Script doPost error:", error);
@@ -87,16 +85,6 @@ function doPost(e) {
       message: "Server script execution failed",
       details: error.toString()
     }))
-    .setMimeType(ContentService.MimeType.JSON)
-    .setHeader("Access-Control-Allow-Origin", "*");
+    .setMimeType(ContentService.MimeType.JSON);
   }
-}
-
-// Support preflight OPTIONS requests for CORS (Optional backup)
-function doOptions(e) {
-  return ContentService.createTextOutput("")
-    .setMimeType(ContentService.MimeType.TEXT)
-    .setHeader("Access-Control-Allow-Origin", "*")
-    .setHeader("Access-Control-Allow-Methods", "POST, OPTIONS")
-    .setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
