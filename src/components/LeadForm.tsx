@@ -70,7 +70,7 @@ export default function LeadForm() {
         particleCount: 150,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ["#06b6d4", "#3b82f6", "#a855f7", "#10b981"],
+        colors: ["#2563eb", "#3b82f6", "#60a5fa", "#10b981"],
       });
 
       reset();
@@ -86,16 +86,13 @@ export default function LeadForm() {
   };
 
   return (
-    <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/5 relative overflow-hidden max-w-2xl mx-auto shadow-2xl">
-      {/* Top outline cyan glow flare */}
-      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent" />
-
+    <div className="clean-card bg-brand-surface p-8 sm:p-10 rounded-3xl border border-brand-border relative overflow-hidden max-w-2xl mx-auto shadow-sm">
       <div className="flex items-center gap-2.5 mb-6 justify-center">
-        <Sparkles className="w-5 h-5 text-cyan-400 animate-pulse" />
-        <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Digital Briefing Form</span>
+        <Sparkles className="w-5 h-5 text-brand-cyan animate-pulse" />
+        <span className="text-xs font-bold text-brand-cyan uppercase tracking-widest">Digital Briefing Form</span>
       </div>
 
-      <h3 className="font-heading text-2xl font-bold tracking-tight text-slate-100 text-center mb-8">
+      <h3 className="font-heading text-2xl font-bold tracking-tight text-white text-center mb-8">
         Start Your Project Collaboration
       </h3>
 
@@ -103,33 +100,33 @@ export default function LeadForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Full Name */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Full Name *
             </label>
             <input
               type="text"
               placeholder="Elon Musk"
               disabled={isSubmitting}
-              className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 ${
-                errors.fullName ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+              className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 ${
+                errors.fullName ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
               }`}
               {...register("fullName")}
             />
             {errors.fullName && (
-              <span className="text-[10px] text-red-400 font-semibold">{errors.fullName.message}</span>
+              <span className="text-[10px] text-red-500 font-semibold">{errors.fullName.message}</span>
             )}
           </div>
 
           {/* Company Name */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Company Name (Optional)
             </label>
             <input
               type="text"
               placeholder="SpaceX Inc."
               disabled={isSubmitting}
-              className="w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border border-white/5 text-xs font-medium text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300"
+              className="w-full px-4 py-3.5 rounded-xl bg-brand-dark border border-brand-border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300"
               {...register("companyName")}
             />
           </div>
@@ -138,39 +135,39 @@ export default function LeadForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Email Address */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Email Address *
             </label>
             <input
               type="email"
               placeholder="elon@spacex.com"
               disabled={isSubmitting}
-              className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 ${
-                errors.email ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+              className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 ${
+                errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
               }`}
               {...register("email")}
             />
             {errors.email && (
-              <span className="text-[10px] text-red-400 font-semibold">{errors.email.message}</span>
+              <span className="text-[10px] text-red-500 font-semibold">{errors.email.message}</span>
             )}
           </div>
 
           {/* Phone Number */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Phone Number *
             </label>
             <input
               type="tel"
               placeholder="+91 99999 99999"
               disabled={isSubmitting}
-              className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 ${
-                errors.phone ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+              className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 ${
+                errors.phone ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
               }`}
               {...register("phone")}
             />
             {errors.phone && (
-              <span className="text-[10px] text-red-400 font-semibold">{errors.phone.message}</span>
+              <span className="text-[10px] text-red-500 font-semibold">{errors.phone.message}</span>
             )}
           </div>
         </div>
@@ -178,15 +175,15 @@ export default function LeadForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Service interested in */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Interested Service *
             </label>
             <div className="relative">
               <select
                 id="service-select"
                 disabled={isSubmitting}
-                className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 appearance-none ${
-                  errors.service ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+                className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 appearance-none ${
+                  errors.service ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
                 }`}
                 {...register("service")}
               >
@@ -198,25 +195,25 @@ export default function LeadForm() {
                 <option value="UI / UX Design">UI / UX Design Layouts</option>
                 <option value="Tech Consulting">Tech Strategy & Consultation</option>
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 text-xs font-bold font-heading">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs font-bold font-heading">
                 ▼
               </div>
             </div>
             {errors.service && (
-              <span className="text-[10px] text-red-400 font-semibold">{errors.service.message}</span>
+              <span className="text-[10px] text-red-500 font-semibold">{errors.service.message}</span>
             )}
           </div>
 
           {/* Budget Range */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
               Project Budget *
             </label>
             <div className="relative">
               <select
                 disabled={isSubmitting}
-                className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 appearance-none ${
-                  errors.budget ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+                className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 appearance-none ${
+                  errors.budget ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
                 }`}
                 {...register("budget")}
               >
@@ -226,19 +223,19 @@ export default function LeadForm() {
                 <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
                 <option value="₹1,00,000+">₹1,00,000+ (Premium Custom)</option>
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 text-xs font-bold font-heading">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs font-bold font-heading">
                 ▼
               </div>
             </div>
             {errors.budget && (
-              <span className="text-[10px] text-red-400 font-semibold">{errors.budget.message}</span>
+              <span className="text-[10px] text-red-500 font-semibold">{errors.budget.message}</span>
             )}
           </div>
         </div>
 
         {/* Project Details */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+          <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
             Project Details & Description *
           </label>
           <textarea
@@ -246,13 +243,13 @@ export default function LeadForm() {
             rows={4}
             disabled={isSubmitting}
             placeholder="Tell us about your business goals, required pages, third-party APIs, timeline targets, etc."
-            className={`w-full px-4 py-3.5 rounded-xl bg-cyber-950/80 border text-xs font-medium text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:shadow-cyan-glow transition-all duration-300 resize-none ${
-              errors.details ? "border-red-500/50 focus:border-red-500" : "border-white/5"
+            className={`w-full px-4 py-3.5 rounded-xl bg-brand-dark border text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-300 resize-none ${
+              errors.details ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-brand-border"
             }`}
             {...register("details")}
           />
           {errors.details && (
-            <span className="text-[10px] text-red-400 font-semibold">{errors.details.message}</span>
+            <span className="text-[10px] text-red-500 font-semibold">{errors.details.message}</span>
           )}
         </div>
 
@@ -262,7 +259,7 @@ export default function LeadForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex-[2] py-4 rounded-2xl font-bold tracking-widest uppercase btn-cyber-primary flex items-center justify-center gap-2 group transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none text-xs"
+            className="flex-[2] py-4 rounded-xl font-bold tracking-widest uppercase bg-brand-600 text-white hover:bg-brand-700 shadow-sm flex items-center justify-center gap-2 group transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none text-xs"
           >
             {isSubmitting ? (
               <>
@@ -285,7 +282,7 @@ export default function LeadForm() {
               reset();
               toast.success("Briefing form cleared.");
             }}
-            className="flex-1 py-4 rounded-2xl font-bold tracking-widest uppercase bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-slate-300 hover:text-slate-100 flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none text-xs"
+            className="flex-1 py-4 rounded-xl font-bold tracking-widest uppercase bg-brand-surface border border-brand-border hover:bg-brand-dark text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none text-xs"
           >
             Reset
           </button>

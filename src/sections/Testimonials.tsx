@@ -76,11 +76,7 @@ export default function Testimonials() {
   const secondRow = testimonialsData.slice(3, 6);
 
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute top-[30%] left-[-10%] w-[35rem] h-[35rem] rounded-full bg-cyan-600/5 blur-[120px] pointer-events-none -z-10 animate-pulse-slow" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[35rem] h-[35rem] rounded-full bg-blue-600/5 blur-[120px] pointer-events-none -z-10 animate-pulse-slow" style={{ animationDelay: "2.5s" }} />
-
+    <section className="relative py-24 overflow-hidden bg-brand-surface">
       <div className="max-w-7xl mx-auto px-6 relative z-10 mb-16 text-center">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto">
@@ -89,7 +85,7 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-brand-cyan text-xs font-semibold uppercase tracking-wider mb-4"
           >
             Client Reviews
           </motion.div>
@@ -98,7 +94,7 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-slate-100"
+            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-white"
           >
             What Our Partners Say
           </motion.h2>
@@ -107,7 +103,7 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-400 text-sm leading-relaxed"
+            className="text-slate-300 text-sm leading-relaxed"
           >
             We prioritize long-term partner relationships by engineering high-converting platforms and maintaining high standards.
           </motion.p>
@@ -117,18 +113,15 @@ export default function Testimonials() {
       {/* Marquee Row 1 - Slides Left */}
       <div className="w-full flex overflow-hidden select-none mb-6 relative">
         {/* Shadow overlays for smooth edge fading */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-cyber-950 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-cyber-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-brand-surface to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-brand-surface to-transparent z-10 pointer-events-none" />
 
         <div className="flex gap-6 animate-marquee-left shrink-0 py-4">
           {[...firstRow, ...firstRow, ...firstRow].map((item, index) => (
             <div
               key={index}
-              className="w-[280px] sm:w-[360px] glass-card rounded-2xl p-6 border border-white/5 flex flex-col justify-between shrink-0 hover:border-cyan-500/20 hover:scale-[1.01] transition-all duration-300 relative group"
+              className="w-[280px] sm:w-[360px] clean-card bg-brand-surface rounded-2xl p-6 border border-brand-border flex flex-col justify-between shrink-0 hover:border-brand-200 hover:shadow-md transition-all duration-300 relative group"
             >
-              {/* Card top shine */}
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent group-hover:via-cyan-400/30 transition-all duration-500" />
-
               <div>
                 {/* Rating stars */}
                 <div className="flex gap-1 mb-4">
@@ -143,14 +136,14 @@ export default function Testimonials() {
               </div>
 
               {/* Client info */}
-              <div className="flex items-center gap-3 border-t border-white/5 pt-4">
-                <div className="w-9 h-9 rounded-xl bg-cyan-500/10 flex items-center justify-center font-heading font-bold text-cyan-400 text-sm border border-cyan-500/25 shrink-0">
+              <div className="flex items-center gap-3 border-t border-brand-border/50 pt-4">
+                <div className="w-9 h-9 rounded-xl bg-brand-cyan/10 flex items-center justify-center font-heading font-bold text-brand-cyan text-sm border border-brand-100 shrink-0">
                   {item.avatarChar}
                 </div>
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-slate-200">{item.name}</div>
-                  <div className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">
-                    {item.role} &middot; <span className="text-cyan-400">{item.company}</span>
+                  <div className="text-xs sm:text-sm font-bold text-white">{item.name}</div>
+                  <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide">
+                    {item.role} &middot; <span className="text-brand-cyan">{item.company}</span>
                   </div>
                 </div>
               </div>
@@ -161,17 +154,15 @@ export default function Testimonials() {
 
       {/* Marquee Row 2 - Slides Right */}
       <div className="w-full flex overflow-hidden select-none relative">
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-cyber-950 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-cyber-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-brand-surface to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-brand-surface to-transparent z-10 pointer-events-none" />
 
         <div className="flex gap-6 animate-marquee-right shrink-0 py-4">
           {[...secondRow, ...secondRow, ...secondRow].map((item, index) => (
             <div
               key={index}
-              className="w-[280px] sm:w-[360px] glass-card rounded-2xl p-6 border border-white/5 flex flex-col justify-between shrink-0 hover:border-cyan-500/20 hover:scale-[1.01] transition-all duration-300 relative group"
+              className="w-[280px] sm:w-[360px] clean-card bg-brand-surface rounded-2xl p-6 border border-brand-border flex flex-col justify-between shrink-0 hover:border-brand-200 hover:shadow-md transition-all duration-300 relative group"
             >
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent group-hover:via-cyan-400/30 transition-all duration-500" />
-
               <div>
                 <div className="flex gap-1 mb-4">
                   {[...Array(item.stars)].map((_, i) => (
@@ -183,14 +174,14 @@ export default function Testimonials() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 border-t border-white/5 pt-4">
-                <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center font-heading font-bold text-blue-400 text-sm border border-blue-500/25 shrink-0">
+              <div className="flex items-center gap-3 border-t border-brand-border/50 pt-4">
+                <div className="w-9 h-9 rounded-xl bg-brand-cyan/10 flex items-center justify-center font-heading font-bold text-brand-cyan text-sm border border-brand-100 shrink-0">
                   {item.avatarChar}
                 </div>
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-slate-200">{item.name}</div>
-                  <div className="text-[10px] text-slate-500 font-semibold uppercase tracking-wide">
-                    {item.role} &middot; <span className="text-blue-400">{item.company}</span>
+                  <div className="text-xs sm:text-sm font-bold text-white">{item.name}</div>
+                  <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide">
+                    {item.role} &middot; <span className="text-brand-cyan">{item.company}</span>
                   </div>
                 </div>
               </div>

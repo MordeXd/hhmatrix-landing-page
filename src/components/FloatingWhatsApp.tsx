@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center group">
       {/* Tooltip Hover Label */}
-      <div className="mr-3 px-3.5 py-2 rounded-xl bg-cyber-900/90 backdrop-blur-md border border-white/5 shadow-2xl text-slate-100 text-xs font-semibold select-none opacity-0 translate-x-4 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+      <div className="mr-3 px-3.5 py-2 rounded-xl bg-brand-surface/90 backdrop-blur-md border border-brand-border shadow-sm text-white text-xs font-semibold select-none opacity-0 translate-x-4 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
         Let&apos;s talk about your project!
       </div>
 
@@ -27,8 +27,8 @@ export default function FloatingWhatsApp() {
         aria-label="Contact HHMATRICS on WhatsApp"
       >
         {/* Pulsing rings */}
-        <span className="absolute inset-0 rounded-full bg-emerald-500/30 animate-ping -z-10 scale-150 opacity-75" />
-        <span className="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping -z-10 scale-110 opacity-50" />
+        <span className="absolute inset-0 rounded-full bg-brand-pink/30 animate-ping -z-10 scale-150 opacity-75" />
+        <span className="absolute inset-0 rounded-full bg-brand-pink/20 animate-ping -z-10 scale-110 opacity-50" />
         
         {/* Futuristic Icon */}
         <MessageSquare className="w-6 h-6 fill-white stroke-none group-hover:rotate-12 transition-transform duration-300" />

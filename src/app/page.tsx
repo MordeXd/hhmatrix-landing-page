@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import ParticleBackground from "@/components/ParticleBackground";
 import Hero from "@/sections/Hero";
 import Stats from "@/sections/Stats";
 import Services from "@/sections/Services";
@@ -16,12 +15,9 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen bg-brand-surface text-white">
       {/* Sticky Top-level Blur Navigation Header */}
       <Navbar />
-
-      {/* Floating Canvas Particles Layer */}
-      <ParticleBackground />
 
       {/* Main Sections Stack */}
       <main>

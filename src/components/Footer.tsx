@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Mail, MapPin, Github, Linkedin, Twitter, Instagram } from "lucide-react";
 
 export default function Footer() {
@@ -22,32 +21,18 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-cyber-950 border-t border-white/5 pt-20 pb-8 overflow-hidden">
-      {/* Decorative top border glow */}
-      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-500/25 to-transparent" />
-
-      {/* Background radial overlays */}
-      <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] rounded-full bg-cyan-600/5 blur-[100px] pointer-events-none -z-10" />
-
+    <footer className="relative bg-brand-surface border-t border-brand-border pt-20 pb-8 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16 items-start">
           {/* Logo & Agency Mission */}
           <div className="lg:col-span-4 flex flex-col items-start text-left">
             <a href="#" className="flex items-center gap-2 mb-6 focus:outline-none">
-              <div className="relative w-10 h-10 overflow-hidden rounded-lg border border-white/10 p-1 bg-cyber-950">
-                <Image
-                  src="/logo-Photoroom.png"
-                  alt="HHMATRICS Logo"
-                  width={36}
-                  height={36}
-                  className="object-contain"
-                />
+              <div className="flex items-center text-2xl font-bold tracking-[0.2em]">
+                <span className="text-brand-cyan">HH</span>
+                <span className="text-brand-pink ml-1">M<span className="inline-block transform -rotate-12 px-0.5">Λ</span>TRICS</span>
               </div>
-              <span className="font-heading font-bold text-xl tracking-wider text-slate-100">
-                HHMATRICS
-              </span>
             </a>
-            <p className="text-slate-400 text-xs sm:text-sm font-normal leading-relaxed mb-6 max-w-sm">
+            <p className="text-slate-300 text-xs sm:text-sm font-normal leading-relaxed mb-6 max-w-sm">
               HHMATRICS is a global-standard digital solutions company building high-performance web applications, hybrid mobile systems, immersive WebGL environments, and business automation software.
             </p>
             
@@ -57,7 +42,7 @@ export default function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-500/5 text-slate-400 hover:text-cyan-400 flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-lg bg-brand-dark border border-brand-border hover:border-brand-200 hover:bg-brand-cyan/10 text-slate-300 hover:text-brand-cyan flex items-center justify-center transition-all duration-300"
                 aria-label="GitHub Link"
               >
                 <Github className="w-4.5 h-4.5" />
@@ -66,7 +51,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-500/5 text-slate-400 hover:text-cyan-400 flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-lg bg-brand-dark border border-brand-border hover:border-brand-200 hover:bg-brand-cyan/10 text-slate-300 hover:text-brand-cyan flex items-center justify-center transition-all duration-300"
                 aria-label="LinkedIn Link"
               >
                 <Linkedin className="w-4.5 h-4.5" />
@@ -75,7 +60,7 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-500/5 text-slate-400 hover:text-cyan-400 flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-lg bg-brand-dark border border-brand-border hover:border-brand-200 hover:bg-brand-cyan/10 text-slate-300 hover:text-brand-cyan flex items-center justify-center transition-all duration-300"
                 aria-label="Twitter Link"
               >
                 <Twitter className="w-4.5 h-4.5" />
@@ -84,7 +69,7 @@ export default function Footer() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-500/5 text-slate-400 hover:text-cyan-400 flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-lg bg-brand-dark border border-brand-border hover:border-brand-200 hover:bg-brand-cyan/10 text-slate-300 hover:text-brand-cyan flex items-center justify-center transition-all duration-300"
                 aria-label="Instagram Link"
               >
                 <Instagram className="w-4.5 h-4.5" />
@@ -94,7 +79,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 text-left">
-            <h4 className="font-heading text-sm font-bold text-slate-200 uppercase tracking-widest mb-6">
+            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-widest mb-6">
               Navigation
             </h4>
             <ul className="space-y-3.5">
@@ -102,7 +87,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Our Services
                 </a>
@@ -111,7 +96,7 @@ export default function Footer() {
                 <a
                   href="#why-us"
                   onClick={(e) => handleNavClick(e, "#why-us")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Why Choose Us
                 </a>
@@ -120,7 +105,7 @@ export default function Footer() {
                 <a
                   href="#portfolio"
                   onClick={(e) => handleNavClick(e, "#portfolio")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Featured Portfolio
                 </a>
@@ -129,7 +114,7 @@ export default function Footer() {
                 <a
                   href="#process"
                   onClick={(e) => handleNavClick(e, "#process")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Work Methodology
                 </a>
@@ -138,7 +123,7 @@ export default function Footer() {
                 <a
                   href="#pricing"
                   onClick={(e) => handleNavClick(e, "#pricing")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Pricing Table
                 </a>
@@ -148,7 +133,7 @@ export default function Footer() {
 
           {/* Services Category */}
           <div className="lg:col-span-3 text-left">
-            <h4 className="font-heading text-sm font-bold text-slate-200 uppercase tracking-widest mb-6">
+            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-widest mb-6">
               Ecosystem
             </h4>
             <ul className="space-y-3.5">
@@ -156,7 +141,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Web Development Services
                 </a>
@@ -165,7 +150,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Mobile Application Builds
                 </a>
@@ -174,7 +159,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Immersive 3D Experiences
                 </a>
@@ -183,7 +168,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   Custom Software Development
                 </a>
@@ -192,7 +177,7 @@ export default function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-xs sm:text-sm text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="text-xs sm:text-sm text-slate-300 hover:text-brand-cyan transition-colors"
                 >
                   UI / UX Interaction Designs
                 </a>
@@ -202,27 +187,27 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="lg:col-span-3 text-left">
-            <h4 className="font-heading text-sm font-bold text-slate-200 uppercase tracking-widest mb-6">
+            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-widest mb-6">
               Contact Channels
             </h4>
             <ul className="space-y-4">
               <li className="flex items-center gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/5">
-                  <Mail className="w-4 h-4 text-cyan-400" />
+                <div className="w-8 h-8 rounded-lg bg-brand-cyan/10 flex items-center justify-center shrink-0 border border-brand-100">
+                  <Mail className="w-4 h-4 text-brand-cyan" />
                 </div>
                 <div>
-                  <span className="text-[9px] text-slate-500 font-bold block uppercase tracking-wide">Write to email</span>
-                  <a href="mailto:hello@hhmatrics.com" className="text-xs text-slate-300 hover:text-cyan-400 transition-colors">
-                    hello@hhmatrics.com
+                  <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-wide">Write to email</span>
+                  <a href="mailto:hhmatrics@gmail.com" className="text-xs text-slate-300 hover:text-brand-cyan transition-colors">
+                    hhmatrics@gmail.com
                   </a>
                 </div>
               </li>
               <li className="flex items-center gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 border border-white/5">
-                  <MapPin className="w-4 h-4 text-blue-400" />
+                <div className="w-8 h-8 rounded-lg bg-brand-cyan/10 flex items-center justify-center shrink-0 border border-brand-100">
+                  <MapPin className="w-4 h-4 text-brand-cyan" />
                 </div>
                 <div>
-                  <span className="text-[9px] text-slate-500 font-bold block uppercase tracking-wide">Office Address</span>
+                  <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-wide">Office Address</span>
                   <span className="text-xs text-slate-300">
                     Surat, Gujarat, India
                   </span>
@@ -233,13 +218,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright section */}
-        <div className="flex flex-col sm:flex-row items-center justify-between border-t border-white/5 pt-8 text-slate-500 text-xs font-medium gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between border-t border-brand-border pt-8 text-slate-400 text-xs font-medium gap-4">
           <p className="text-center sm:text-left">
             &copy; 2026 HHMATRICS. All rights reserved.
           </p>
           <div className="flex gap-6 items-center">
-            <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="hover:text-slate-300 transition-colors">Terms of Service</a>
-            <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="hover:text-slate-300 transition-colors">Privacy Policy</a>
+            <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="hover:text-white transition-colors">Privacy Policy</a>
           </div>
         </div>
       </div>

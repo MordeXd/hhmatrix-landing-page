@@ -316,7 +316,7 @@ export default function Pricing() {
         // Prefill Message details context
         const detailsElement = document.getElementById("details-textarea") as HTMLTextAreaElement;
         if (detailsElement) {
-          detailsElement.value = `Hello HHMATRICS! I am interested in your "${serviceTitle}" service, specifically the "${planTierName}" plan package package. Please reach out to discuss my project requirements.`;
+          detailsElement.value = `Hello HHMATRICS! I am interested in your "${serviceTitle}" service, specifically the "${planTierName}" plan package. Please reach out to discuss my project requirements.`;
           detailsElement.dispatchEvent(new Event("input", { bubbles: true }));
         }
       }, 800);
@@ -326,11 +326,7 @@ export default function Pricing() {
   const activeService = pricingData[activeTab];
 
   return (
-    <section id="pricing" className="relative py-28 overflow-hidden">
-      {/* Background radial glares */}
-      <div className="absolute top-[30%] left-[-15%] w-[40rem] h-[40rem] rounded-full bg-cyan-600/5 blur-[120px] pointer-events-none -z-10 animate-pulse-slow" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[35rem] h-[35rem] rounded-full bg-purple-600/5 blur-[120px] pointer-events-none -z-10 animate-pulse-slow" style={{ animationDelay: "2s" }} />
-
+    <section id="pricing" className="relative py-28 overflow-hidden bg-brand-dark">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -339,7 +335,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-surface border border-brand-border text-brand-cyan text-xs font-semibold uppercase tracking-wider mb-4"
           >
             Pricing Preview
           </motion.div>
@@ -348,7 +344,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-slate-100"
+            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6 text-white"
           >
             Transparent Tier Packages
           </motion.h2>
@@ -357,7 +353,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-400 text-sm leading-relaxed"
+            className="text-slate-300 text-sm leading-relaxed"
           >
             Choose the package best suited for your business scale, or request a custom quote for complex software systems.
           </motion.p>
@@ -371,8 +367,8 @@ export default function Pricing() {
               onClick={() => setActiveTab(key)}
               className={`px-6 py-3 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all duration-300 ${
                 activeTab === key
-                  ? "bg-gradient-to-tr from-cyan-500 to-blue-500 text-white shadow-cyan-glow scale-105"
-                  : "bg-white/5 border border-white/5 text-slate-400 hover:text-slate-100 hover:border-white/10"
+                  ? "bg-brand-600 text-white shadow-md scale-105"
+                  : "bg-brand-surface border border-brand-border text-slate-400 hover:text-white hover:bg-brand-dark"
               }`}
             >
               {item.serviceName}
@@ -390,46 +386,43 @@ export default function Pricing() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -30 }}
                 transition={{ duration: 0.4 }}
-                className={`glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 border h-full ${
+                className={`clean-card bg-brand-surface rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300 border h-full ${
                   plan.isPopular
-                    ? "border-cyan-500/40 bg-cyber-900/60 shadow-[0_15px_40px_rgba(6,182,212,0.15)] scale-[1.03] z-10"
-                    : "border-white/5 hover:border-white/15 shadow-2xl"
+                    ? "border-brand-300 shadow-xl scale-[1.03] z-10"
+                    : "border-brand-border hover:border-brand-200 shadow-sm"
                 }`}
               >
                 {/* Popularity Banner Tag */}
                 {plan.isPopular && (
-                  <div className="absolute top-0 right-0 py-1.5 px-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-bl-2xl text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1 shadow-glow-cyan">
-                    <Sparkles className="w-3 h-3 animate-spin-slow" />
+                  <div className="absolute top-0 right-0 py-1.5 px-4 bg-brand-600 rounded-bl-2xl text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                    <Sparkles className="w-3 h-3 animate-pulse" />
                     Most Popular
                   </div>
                 )}
 
-                {/* Top hairline flare border */}
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent" />
-
                 <div>
                   {/* Tier Label + Subtext */}
-                  <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-bold text-brand-cyan uppercase tracking-widest block mb-1">
                     {tierKey} Package
                   </span>
-                  <h3 className="font-heading text-2xl font-bold tracking-tight mb-2 text-slate-100">
+                  <h3 className="font-heading text-2xl font-bold tracking-tight mb-2 text-white">
                     {plan.name}
                   </h3>
-                  <p className="text-[11px] text-slate-400 font-normal leading-relaxed mb-6">
+                  <p className="text-[11px] text-slate-300 font-normal leading-relaxed mb-6">
                     {plan.bestFor}
                   </p>
 
                   {/* Pricing details */}
-                  <div className="flex items-baseline gap-1.5 mb-6 border-b border-white/5 pb-6">
-                    <span className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-100">
+                  <div className="flex items-baseline gap-1.5 mb-6 border-b border-brand-border/50 pb-6">
+                    <span className="font-heading text-4xl sm:text-5xl font-extrabold text-white">
                       {plan.price}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">starting</span>
+                    <span className="text-xs text-slate-400 font-medium">starting</span>
                   </div>
 
                   {/* Delivery Timeline info */}
-                  <div className="flex items-center gap-2 mb-6 px-3 py-2 rounded-xl bg-white/5 border border-white/5 text-slate-300 text-xs font-semibold">
-                    <Calendar className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <div className="flex items-center gap-2 mb-6 px-3 py-2 rounded-xl bg-brand-dark border border-brand-border text-slate-300 text-xs font-semibold">
+                    <Calendar className="w-4 h-4 text-brand-cyan shrink-0" />
                     Delivery Timeline: {plan.delivery}
                   </div>
 
@@ -437,7 +430,7 @@ export default function Pricing() {
                   <ul className="space-y-3.5 mb-8">
                     {plan.features.map((feat, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-xs text-slate-300 font-medium leading-tight">
-                        <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -447,10 +440,10 @@ export default function Pricing() {
                 {/* Select Plan Trigger Button */}
                 <button
                   onClick={() => handleSelectPlan(activeService.serviceName, plan.name)}
-                  className={`w-full py-4 rounded-2xl text-xs font-bold tracking-wide transition-all duration-300 ${
+                  className={`w-full py-4 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 ${
                     plan.isPopular
-                      ? "btn-cyber-primary shadow-cyan-glow"
-                      : "btn-cyber-secondary border-white/10"
+                      ? "bg-brand-600 text-white hover:bg-brand-700 shadow-md"
+                      : "bg-brand-dark text-slate-100 hover:bg-brand-cyan/10 border border-brand-border hover:border-brand-200 hover:text-brand-cyan"
                   }`}
                 >
                   Select Plan

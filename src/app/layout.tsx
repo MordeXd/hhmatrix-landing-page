@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Providers from "@/components/Providers";
+import Script from "next/script";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -16,41 +17,47 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "HHMATRICS | Building Digital Experiences That Grow Businesses",
-  description: "HHMATRICS is a premium full-service digital agency helping businesses scale. We specialize in Web Development, Mobile Apps, 3D Digital Experiences, Custom Software, UI/UX Design, and Tech Consulting.",
+  title: "HHMATRICS | Top Web, App & UI/UX Developers in Surat",
+  description: "Looking for the best website, mobile app, and UI/UX developers in Surat? HHMATRICS is a premium digital agency delivering high-performance software, 3D experiences, and tech consulting.",
   keywords: [
-    "Digital Agency",
+    "Website developers in Surat",
+    "Best UI/UX designers in Surat",
+    "Mobile app development company Surat",
+    "Custom software developers Surat",
+    "Digital agency Surat",
+    "Next.js developers Surat",
     "Web Development Surat",
     "App Development India",
-    "3D Digital Experiences",
-    "Custom Software Developer",
-    "UI/UX Design Studio",
     "Tech Consulting Surat",
-    "HHMATRICS",
-    "SaaS design",
-    "Next.js agency",
+    "HHMATRICS"
   ],
-  authors: [{ name: "HHMATRICS", url: "https://www.hhmatrics.com" }],
-  viewport: "width=device-width, initial-scale=1.0",
+  authors: [{ name: "HHMATRICS", url: "https://www.hhmatrics.online" }],
   robots: "index, follow",
   openGraph: {
-    title: "HHMATRICS | Building Digital Experiences That Grow Businesses",
-    description: "Premium Web Development, Mobile Apps, 3D Digital Experiences, Custom Business Software, UI/UX Design, and Tech Consulting.",
-    url: "https://www.hhmatrics.com",
+    title: "HHMATRICS | Top Web, App & UI/UX Developers in Surat",
+    description: "Looking for the best website, mobile app, and UI/UX developers in Surat? HHMATRICS is a premium digital agency.",
+    url: "https://www.hhmatrics.online",
     siteName: "HHMATRICS",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HHMATRICS | Digital Experiences That Grow Businesses",
-    description: "High-end development and design services tailored for modern brands.",
+    title: "HHMATRICS | Top Developers in Surat",
+    description: "High-end software development and UI/UX design services in Surat.",
   },
   icons: {
     icon: "/favicon.ico",
   },
 };
+
+import CustomCursor from "@/components/CustomCursor";
 
 export default function RootLayout({
   children,
@@ -58,12 +65,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
+      <head>
+        <Script id="json-ld" type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "HHMATRICS",
+            "image": "https://www.hhmatrics.online/banner%20(1)-Photoroom.png",
+            "url": "https://www.hhmatrics.online",
+            "telephone": "+91-0000000000",
+            "priceRange": "$$",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Surat",
+              "addressRegion": "GJ",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 21.1702,
+              "longitude": 72.8311
+            },
+            "description": "Premium website, mobile app, and UI/UX developers based in Surat.",
+            "serviceArea": {
+              "@type": "City",
+              "name": "Surat"
+            }
+          })
+        }} />
+      </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} font-body bg-radial-dark text-slate-100 antialiased overflow-x-hidden`}
+        className={`${spaceGrotesk.variable} ${inter.variable} font-body bg-brand-dark text-white antialiased`}
       >
         <Providers>
           <SmoothScroll />
+          <CustomCursor />
           {children}
         </Providers>
       </body>
