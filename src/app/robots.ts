@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.hhmatrics.com/sitemap.xml",
+    sitemap: "https://www.hhmatrics.online/sitemap.xml",
   };
 }
