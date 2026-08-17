@@ -95,8 +95,8 @@ export const metadata: Metadata = {
     canonical: "https://www.hhmatrics.online",
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/Final_logo.png",
+    apple: "/Final_logo.png",
   },
 };
 
